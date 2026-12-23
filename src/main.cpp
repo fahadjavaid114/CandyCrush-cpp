@@ -8,6 +8,7 @@
 #include <string>
 #include <algorithm>
 #include <limits>
+#include "board.hpp"
 using namespace std;
 // Terminal operations formerly relied on Windows shell commands.
 void clearScreen()
@@ -262,16 +263,7 @@ void makingBoard()
 			}
 
 		//Check for matches if already exist
-		for (int i = 0; i < 8; i++)
-		{
-			for (int j = 0; j < 8; j++)
-			{
-				if (board[i][j] == board[i][j + 1] && board[i][j] == board[i][j + 2] || board[i][j] == board[i + 1][j] && board[i][j] == board[i + 2][j] || board[i][j] == board[i + 1][j + 1] && board[i][j] == board[i + 2][j + 2] || board[i][j] == board[i - 1][j - 1] && board[i][j] == board[i - 2][j - 2])
-				{
-					t = 0;
-				}
-			}
-		}
+		t = scanMatches(board).points == 0;
 		if (t == 0) {
 			gen = 1;
 		}
@@ -604,14 +596,7 @@ void makingboardb()
 		}
 
 		//Check for matches if already exist
-		for (int i = 0; i < 10; i++)
-			for (int j = 0; j < 10; j++)
-			{
-				if (board2[i][j] == board2[i][j + 1] && board2[i][j] == board2[i][j + 2] || board2[i][j] == board2[i + 1][j] && board2[i][j] == board2[i + 2][j] || board2[i][j] == board2[i + 1][j + 1] && board2[i][j] == board2[i + 2][j + 2] || board2[i][j] == board2[i - 1][j - 1] && board2[i][j] == board2[i - 2][j - 2])
-				{
-					t = 0;
-				}
-			}
+		t = scanMatches(board2).points == 0;
 		if (t == 0)
 		{
 			gen = 1;
