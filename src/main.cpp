@@ -359,51 +359,7 @@ void easyGameController()
 //identifying matches and increasing score accordingly
 void checkingMatchesScore()
 {
-	for (int i = 0; i < 8; i++) 
-		for (int j = 0; j < 8; j++) 
-		{
-			// Check horizontally
-			if (board[i][j] == board[i][j + 1] && board[i][j] == board[i][j + 2]) 
-				score += 10;
-		}
-
-	for (int i = 0; i < 8; i++)
-		for (int j = 0; j < 8; j++)
-		{
-			// Check vertically
-			if (board[i][j] == board[i + 1][j] && board[i][j] == board[i + 2][j])
-				score += 10;
-		}
-
-	// Check diagonally (forward direction)
-	for (int i = 0; i < 8; i++)
-		for (int j = 0; j < 8; j++)
-			if (board[i][j] == board[i + 1][j + 1] && board[i][j] == board[i + 2][j + 2])
-				score += 20;
-
-	// Check diagonally (reverse direction)
-	for (int i = 0; i < 8; i++)
-		for (int j = 0; j < 8; j++)
-			if (board[i][j] == board[i - 1][j - 1] && board[i][j] == board[i - 2][j - 2])
-				score += 20;
-
-	// Check for "L" shape matches in all four orientations
-	for (int i = 0; i < 8; i++)
-		for (int j = 0; j < 8; j++)
-		{
-			// Check for 1st "L" shape
-			if (board[i][j] == board[i + 1][j] && board[i][j] == board[i + 2][j] && board[i + 2][j] == board[i + 2][j + 1] && board[i + 2][j] == board[i + 2][j + 2])
-				score += 25;
-			// Check for 2nd "L" shape
-			if (board[i][j] == board[i][j + 1] && board[i][j] == board[i][j + 2] && board[i][j] == board[i + 1][j + 2] && board[i][j] == board[i + 2][j + 2])
-				score += 25;
-			// Check for 3rd "L" shape
-			if (board[i][j] == board[i][j + 1] && board[i][j] == board[i][j + 2] && board[i][j] == board[i + 1][j] && board[i][j] == board[i + 2][j])
-				score += 25;
-			// Check for 4th "L" shape
-			if (board[i][j] == board[i + 1][j] && board[i][j] == board[i + 2][j] && board[i][j] == board[i + 2][j - 1] && board[i][j] == board[i + 2][j - 2])
-				score += 25;
-		}
+	score += scanMatches(board).points;
 }
 //function to remove candies when have a match, shifting them on top and creating random entries on top
 void EmptyReplacingRandom()
@@ -700,55 +656,7 @@ void hardGameController()
 //checking matches ifd formed and inceasing score accordingly
 void checkingMatchesScore2()
 {
-	for (int i = 0; i < 10; i++)
-		for (int j = 0; j < 10; j++) 
-		{
-			// Check horizontally
-			if (board2[i][j] == board2[i][j + 1] && board2[i][j] == board2[i][j + 2])
-				score += 10;
-		}
-
-	for (int i = 0; i < 10; i++)
-		for (int j = 0; j < 10; j++)
-		{
-			// Check vertically
-			if (board2[i][j] == board2[i + 1][j] && board2[i][j] == board2[i + 2][j])
-				score += 10;
-		}
-
-	// Check diagonally (forward direction)
-	for (int i = 0; i < 10; i++)
-		for (int j = 0; j < 10; j++)
-			if (board2[i][j] == board2[i + 1][j + 1] && board2[i][j] == board2[i + 2][j + 2])
-				score += 20;
-
-	// Check diagonally (reverse direction)
-	for (int i = 0; i < 10; i++)
-		for (int j = 0; j < 10; j++)
-			if (board2[i][j] == board2[i - 1][j - 1] && board2[i][j] == board2[i - 2][j - 2])
-				score += 20;
-
-	// Check for "L" shape matches in all four orientations
-	for (int i = 0; i < 10; i++)
-		for (int j = 0; j < 10; j++)
-		{
-			// Check for 1st "L" shape 
-			if (board2[i][j] == board2[i + 1][j] && board2[i][j] == board2[i + 2][j] && board2[i + 2][j] == board2[i + 2][j + 1] && board2[i + 2][j] == board2[i + 2][j + 2])
-				score += 25;
-
-			// Check for 2nd "L" shape
-			if (board2[i][j] == board2[i][j + 1] && board2[i][j] == board2[i][j + 2] && board2[i][j] == board2[i + 1][j + 2] && board2[i][j] == board2[i + 2][j + 2])
-				score += 25;
-
-			// Check for 3rd "L" shape 
-			if (board2[i][j] == board2[i][j + 1] && board2[i][j] == board2[i][j + 2] && board2[i][j] == board2[i + 1][j] && board2[i][j] == board2[i + 2][j])
-				score += 25;
-
-			// Check for 4th "L" shape 
-			if (board2[i][j] == board2[i + 1][j] && board2[i][j] == board2[i + 2][j] && board2[i][j] == board2[i + 2][j - 1] && board2[i][j] == board2[i + 2][j - 2])
-				score += 25;
-		}
-
+	score += scanMatches(board2).points;
 }
 //function to remove candies when have a match, shifting them on top and creating random entries on top
 void EmptyReplacingRandom2()
