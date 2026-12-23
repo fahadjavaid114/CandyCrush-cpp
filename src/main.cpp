@@ -369,6 +369,11 @@ void easyGameController()
             continue;
         }
 		clearScreen();
+        // A player can spend time typing the coordinates.
+        if (difftime(time(nullptr), start_time) >= 60) {
+            cout << "Time's up!\n";
+            lose();
+        }
 		if (validSwap(8, r1, c1, r2, c2))
 			swap(board[r1 - 1][c1 - 1], board[r2 - 1][c2 - 1]);
 		else
@@ -665,6 +670,11 @@ void hardGameController()
             continue;
         }
 		clearScreen();
+        // A player can spend time typing the coordinates.
+        if (difftime(time(nullptr), start_time) >= 40) {
+            cout << "Time's up!\n";
+            lose();
+        }
 		if (validSwap(10, r1, c1, r2, c2))
 			swap(board2[r1 - 1][c1 - 1], board2[r2 - 1][c2 - 1]);
 		else
