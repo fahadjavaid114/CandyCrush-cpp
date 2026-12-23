@@ -400,10 +400,13 @@ void checkingMatchesScore()
 //function to remove candies when have a match, shifting them on top and creating random entries on top
 void EmptyReplacingRandom()
 {
-    const auto matches = scanMatches(board);
-    for (int r = 0; r < 8; ++r)
-        for (int c = 0; c < 8; ++c)
-            if (matches.marked[r][c]) board[r][c] = ' ';
+	const auto matches = scanMatches(board);
+	if (matches.points == 0) return;
+	for (int r = 0; r < 8; ++r) {
+		for (int c = 0; c < 8; ++c) {
+			if (matches.marked[r][c]) board[r][c] = ' ';
+		}
+	}
 	// Display the board with empty spaces on specific places
 	cout << "\n\n\n";
 	for (int i = 0; i < 8; i++)
@@ -701,10 +704,13 @@ void checkingMatchesScore2()
 //function to remove candies when have a match, shifting them on top and creating random entries on top
 void EmptyReplacingRandom2()
 {
-    const auto matches = scanMatches(board2);
-    for (int r = 0; r < 10; ++r)
-        for (int c = 0; c < 10; ++c)
-            if (matches.marked[r][c]) board2[r][c] = ' ';
+	const auto matches = scanMatches(board2);
+	if (matches.points == 0) return;
+	for (int r = 0; r < 10; ++r) {
+		for (int c = 0; c < 10; ++c) {
+			if (matches.marked[r][c]) board2[r][c] = ' ';
+		}
+	}
 	// Display the board with empty spaces on specific places
 	cout << "\n\n\n";
 	for (int i = 0; i < 10; i++)
