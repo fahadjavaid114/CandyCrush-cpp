@@ -63,7 +63,7 @@ int main()
 {
 	start();
 	cout << "\n\n\n\n" << col4 << setw(50) << "Enter your name: " << col1;
-	cin >> name;
+	if (!(cin >> name)) return 0;
 	char choice1;
 	while (1)
 	{
@@ -72,19 +72,26 @@ int main()
 		cout << col1 << "|\n" << setw(65) << "-------------------\n";
 		cout << col4 << "\n\n\n" << setw(60) << "1. Play Game\n" << setw(58) << "2. Credits\n" << setw(71) << "3. Instructions / Rules\n" << setw(56) << "4. Score\n" << setw(56) << "5. Exit\n\n";
 		cout << col1 << setw(50) << "Enter choice (1-5) : ";
-		cin >> choice1;
+		if (!(cin >> choice1)) return 0;
 		clearScreen();
 		switch (choice1)
 		{
 		case '1':
 			int choice2;
 			cout << col4 << "\n\n\n" << setw(60) << "1. Easy mode\n" << setw(61) << "2. Hard mode\n\n" << setw(45) << col1 << "Enter choice : ";
-			cin >> choice2;
+			if (!(cin >> choice2)) {
+                if (cin.eof()) return 0;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Please enter 1 or 2.\n";
+                break;
+            }
 			clearScreen();
 			if (choice2 == 1)
 				case1a();
-			else
+			else if (choice2 == 2)
 				case1b();
+			else cout << "Please enter 1 or 2.\n";
 			break;
 		case '2':
 			case2();
@@ -330,13 +337,37 @@ void easyGameController()
 		//taking input for candies to swap
 		int r1, c1, r2, c2;
 		cout << col3 << "FOR 1ST CANDIE\n\tEnter Row : ";
-		cin >> r1;
+		if (!(cin >> r1)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		cout << "\tEnter column : ";
-		cin >> c1;
+		if (!(cin >> c1)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		cout << col5 << "FOR 2ND CANDIE\n\tEnter Row : ";
-		cin >> r2;
+		if (!(cin >> r2)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		cout << "\tEnter column : ";
-		cin >> c2;
+		if (!(cin >> c2)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		clearScreen();
 		if (validSwap(8, r1, c1, r2, c2))
 			swap(board[r1 - 1][c1 - 1], board[r2 - 1][c2 - 1]);
@@ -602,13 +633,37 @@ void hardGameController()
 		//taking input for candies to swap
 		int r1, c1, r2, c2;
 		cout << col3 << "FOR 1ST CANDIE\n\tEnter Row : ";
-		cin >> r1;
+		if (!(cin >> r1)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		cout << "\tEnter column : ";
-		cin >> c1;
+		if (!(cin >> c1)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		cout << col5 << "FOR 2ND CANDIE\n\tEnter Row : ";
-		cin >> r2;
+		if (!(cin >> r2)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		cout << "\tEnter column : ";
-		cin >> c2;
+		if (!(cin >> c2)) {
+            if (cin.eof()) exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Move lost: enter numeric coordinates.\n";
+            continue;
+        }
 		clearScreen();
 		if (validSwap(10, r1, c1, r2, c2))
 			swap(board2[r1 - 1][c1 - 1], board2[r2 - 1][c2 - 1]);
