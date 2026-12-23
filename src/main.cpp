@@ -1,13 +1,25 @@
 #include <iostream> 
 #include <stdlib.h> 
-#include<Windows.h>
-#include<conio.h>
 #include<iomanip>
 #include<fstream>
 #include<ctime>
 #include<chrono>
 #include<thread>
+#include <string>
+#include <algorithm>
+#include <limits>
 using namespace std;
+// Terminal operations formerly relied on Windows shell commands.
+void clearScreen()
+{
+    cout << "\033[2J\033[H";
+}
+void pauseForReturn()
+{
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.get();
+}
+
 
                                           //GLOBAL VARIABLES
 //for using colours throughout the code
@@ -60,14 +72,14 @@ int main()
 		cout << col4 << "\n\n\n" << setw(60) << "1. Play Game\n" << setw(58) << "2. Credits\n" << setw(71) << "3. Instructions / Rules\n" << setw(56) << "4. Score\n" << setw(56) << "5. Exit\n\n";
 		cout << col1 << setw(50) << "Enter choice (1-5) : ";
 		cin >> choice1;
-		system("cls");
+		clearScreen();
 		switch (choice1)
 		{
 		case '1':
 			int choice2;
 			cout << col4 << "\n\n\n" << setw(60) << "1. Easy mode\n" << setw(61) << "2. Hard mode\n\n" << setw(45) << col1 << "Enter choice : ";
 			cin >> choice2;
-			system("cls");
+			clearScreen();
 			if (choice2 == 1)
 				case1a();
 			else
@@ -86,7 +98,7 @@ int main()
 			return 0;
 		}
 	}
-	system("pause");
+	pauseForReturn();
 	return 0;
 }
 
@@ -98,7 +110,7 @@ void start()
 	cout << setw(46) << "|" << col4 << "   CANDY CRUSH   ";
 	cout << col1 << "|\n" << setw(65) << "-------------------\n";
 	this_thread::sleep_for(chrono::seconds(3));
-	system("cls");
+	clearScreen();
 }
 //this function is accessed when user get to the target
 void win()
@@ -107,7 +119,7 @@ void win()
 	cout << setw(46) << "|" << col4 << "     You Win!    ";
 	cout << col1 << "|\n" << setw(65) << "-------------------\n";
 	this_thread::sleep_for(chrono::seconds(4));
-	system("cls");
+	clearScreen();
 	writeScore(name, score);
 	exit(0);
 }
@@ -122,7 +134,7 @@ void lose()
 	cout << setw(46) << "|" << col4 << "    Game Over!   ";
 	cout << col1 << "|\n" << setw(65) << "-------------------\n";
 	this_thread::sleep_for(chrono::seconds(4));
-	system("cls");
+	clearScreen();
 	writeScore(name, score);
 	exit(0);
 }
@@ -135,8 +147,8 @@ void case2()
 	cout << col4 << "\n      Project :" << col1 << "\t Candy Crush Game\n" << col4 << "Group Members : " << col1 << " 1. M.Saad\n\t\t 2. Fahad Javaid\n" << col4 << "Language used : " << col1 << " C++\n";
 	//for returning back
 	cout << "\nPress any key to return to the main menu...";
-	system("pause > nul");
-	system("cls");
+	pauseForReturn();
+	clearScreen();
 }
 //instructions
 void case3()
@@ -159,8 +171,8 @@ void case3()
 
 	//for returning back
 	cout << "\nPress any key to return to the main menu...";
-	system("pause > nul");
-	system("cls");
+	pauseForReturn();
+	clearScreen();
 }
 //displays score file on console
 void case4()
@@ -186,8 +198,8 @@ void case4()
 	}
 	//for returning back
 	cout << "\nPress any key to return to the main menu...";
-	system("pause > nul");
-	system("cls");
+	pauseForReturn();
+	clearScreen();
 }
 //keeps the track of user and score
 void writeScore(string name, int score)
@@ -286,7 +298,7 @@ void easyGameController()
 			cout << setw(46) << "|" << col4 << "    Time's up!   ";
 			cout << col1 << "|\n" << setw(65) << "-------------------\n";
 			this_thread::sleep_for(chrono::seconds(3));
-			system("cls");
+			clearScreen();
 			lose();
 		}
 
@@ -333,14 +345,14 @@ void easyGameController()
 		cin >> r2;
 		cout << "\tEnter column : ";
 		cin >> c2;
-		system("cls");
+		clearScreen();
 		if (board[r2][c2] == board[r1 - 1][c1] || board[r2][c2] == board[r1 + 1][c1] || board[r2][c2] == board[r1][c1 - 1] || board[r2][c2] == board[r1][c1 + 1])
 			swap(board[r1 - 1][c1 - 1], board[r2 - 1][c2 - 1]);
 		else
 		{
 			cout << "\n\n\n" << setw(70) << "Move lost!\n" << setw(85) << "Only consecuitve swapping is allowed.\n";
 			this_thread::sleep_for(chrono::seconds(2));
-			system("cls");
+			clearScreen();
 		}
 
 		//Function to identify matches and add score
@@ -453,7 +465,7 @@ void EmptyReplacingRandom()
 	cout << setw(46) << "|" << col4 << "      Sweet!     ";
 	cout << col1 << "|\n" << setw(65) << "-------------------\n";
 	this_thread::sleep_for(chrono::seconds(2));
-	system("cls");
+	clearScreen();
 
 	//candies taking place of empty spaces
 	for (int i = 7; i >= 0; i--)
@@ -505,7 +517,7 @@ void EmptyReplacingRandom()
 		cout << endl << endl;
 	}
 	this_thread::sleep_for(chrono::seconds(1));
-	system("cls");
+	clearScreen();
 
 	// Fill empty spaces with new random candies
 	for (int i = 0; i < 8; i++)
@@ -628,7 +640,7 @@ void hardGameController()
 			cout << setw(46) << "|" << col4 << "    Time's up!   ";
 			cout << col1 << "|\n" << setw(65) << "-------------------\n";
 			this_thread::sleep_for(chrono::seconds(3));
-			system("cls");
+			clearScreen();
 			lose();
 		}
 
@@ -681,14 +693,14 @@ void hardGameController()
 		cin >> r2;
 		cout << "\tEnter column : ";
 		cin >> c2;
-		system("cls");
+		clearScreen();
 		if (board2[r2][c2] == board2[r1 - 1][c1] || board2[r2][c2] == board2[r1 + 1][c1] || board2[r2][c2] == board2[r1][c1 - 1] || board2[r2][c2] == board2[r1][c1 + 1])
 			swap(board2[r1 - 1][c1 - 1], board2[r2 - 1][c2 - 1]);
 		else
 		{
 			cout << "\n\n\n" << setw(70) << "Move lost!\n" << setw(85) << "Only consecuitve swapping is allowed.\n";
 			this_thread::sleep_for(chrono::seconds(2));
-			system("cls");
+			clearScreen();
 		}
 
 		//Function to identify matches and add score
@@ -811,7 +823,7 @@ void EmptyReplacingRandom2()
 	cout << setw(46) << "|" << col4 << "      Sweet!     ";
 	cout << col1 << "|\n" << setw(65) << "-------------------\n";
 	this_thread::sleep_for(chrono::seconds(2));
-	system("cls");
+	clearScreen();
 
 	//candies taking place of empty spaces
 	for (int i = 9; i >= 0; i--)
@@ -863,7 +875,7 @@ void EmptyReplacingRandom2()
 		cout << endl << endl;
 	}
 	this_thread::sleep_for(chrono::seconds(1));
-	system("cls");
+	clearScreen();
 
 	// Fill empty spaces with new random candies
 	for (int i = 0; i < 10; i++)
