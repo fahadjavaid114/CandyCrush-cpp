@@ -364,19 +364,10 @@ void checkingMatchesScore()
 //function to remove candies when have a match, shifting them on top and creating random entries on top
 void EmptyReplacingRandom()
 {
-	// Remove candies that form a match
-	for (int i = 0; i < 8; i++) 
-		for (int j = 0; j < 6; j++) 
-		{
-			if (board[i][j] == board[i][j + 1] && board[i][j] == board[i][j + 2]) 
-				board[i][j] = board[i][j + 1] = board[i][j + 2] = ' ';
-			else if (board[i][j] == board[i + 1][j] && board[i][j] == board[i + 2][j]) 
-				board[i][j] = board[i + 1][j] = board[i + 2][j] = ' ';
-			else if (board[i][j] == board[i + 1][j + 1] && board[i][j] == board[i + 2][j + 2]) 
-				board[i][j] = board[i + 1][j + 1] = board[i + 2][j + 2] = ' ';
-			else if (board[i][j] == board[i - 1][j - 1] && board[i][j] == board[i - 2][j - 2]) 
-				board[i][j] = board[i - 1][j - 1] = board[i - 2][j - 2] = ' ';
-		}
+    const auto matches = scanMatches(board);
+    for (int r = 0; r < 8; ++r)
+        for (int c = 0; c < 8; ++c)
+            if (matches.marked[r][c]) board[r][c] = ' ';
 	// Display the board with empty spaces on specific places
 	cout << "\n\n\n";
 	for (int i = 0; i < 8; i++)
@@ -661,19 +652,10 @@ void checkingMatchesScore2()
 //function to remove candies when have a match, shifting them on top and creating random entries on top
 void EmptyReplacingRandom2()
 {
-	// Remove candies that form a match and replace them with empty spaces
-	for (int i = 0; i < 10; i++) 
-		for (int j = 0; j < 10; j++) 
-		{
-			if (board2[i][j] == board2[i][j + 1] && board2[i][j] == board2[i][j + 2]) 
-				board2[i][j] = board2[i][j + 1] = board2[i][j + 2] = ' ';
-			else if (board2[i][j] == board2[i + 1][j] && board2[i][j] == board2[i + 2][j]) 
-				board2[i][j] = board2[i + 1][j] = board2[i + 2][j] = ' ';
-			else if (board2[i][j] == board2[i + 1][j + 1] && board2[i][j] == board2[i + 2][j + 2]) 
-				board2[i][j] = board2[i + 1][j + 1] = board2[i + 2][j + 2] = ' ';
-			else if (board2[i][j] == board2[i - 1][j - 1] && board2[i][j] == board2[i - 2][j - 2]) 
-				board2[i][j] = board2[i - 1][j - 1] = board2[i - 2][j - 2] = ' ';
-		}
+    const auto matches = scanMatches(board2);
+    for (int r = 0; r < 10; ++r)
+        for (int c = 0; c < 10; ++c)
+            if (matches.marked[r][c]) board2[r][c] = ' ';
 	// Display the board with empty spaces on specific places
 	cout << "\n\n\n";
 	for (int i = 0; i < 10; i++)
