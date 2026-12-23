@@ -61,3 +61,13 @@ void applyGravity(char (&grid)[N][N])
         while (destination >= 0) grid[destination--][c] = ' ';
     }
 }
+
+// Coordinates are one-based, as displayed to the player.
+inline bool validSwap(int size, int r1, int c1, int r2, int c2)
+{
+    if (r1 < 1 || r1 > size || r2 < 1 || r2 > size ||
+        c1 < 1 || c1 > size || c2 < 1 || c2 > size) return false;
+    const int dr = (r1 > r2 ? r1-r2 : r2-r1);
+    const int dc = (c1 > c2 ? c1-c2 : c2-c1);
+    return dr + dc == 1;
+}

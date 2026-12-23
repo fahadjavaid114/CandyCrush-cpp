@@ -338,11 +338,11 @@ void easyGameController()
 		cout << "\tEnter column : ";
 		cin >> c2;
 		clearScreen();
-		if (board[r2][c2] == board[r1 - 1][c1] || board[r2][c2] == board[r1 + 1][c1] || board[r2][c2] == board[r1][c1 - 1] || board[r2][c2] == board[r1][c1 + 1])
+		if (validSwap(8, r1, c1, r2, c2))
 			swap(board[r1 - 1][c1 - 1], board[r2 - 1][c2 - 1]);
 		else
 		{
-			cout << "\n\n\n" << setw(70) << "Move lost!\n" << setw(85) << "Only consecuitve swapping is allowed.\n";
+			cout << "\n\n\n" << setw(70) << "Move lost!\n" << setw(85) << "Only adjacent in-bounds candies can be swapped.\n";
 			this_thread::sleep_for(chrono::seconds(2));
 			clearScreen();
 		}
@@ -610,11 +610,11 @@ void hardGameController()
 		cout << "\tEnter column : ";
 		cin >> c2;
 		clearScreen();
-		if (board2[r2][c2] == board2[r1 - 1][c1] || board2[r2][c2] == board2[r1 + 1][c1] || board2[r2][c2] == board2[r1][c1 - 1] || board2[r2][c2] == board2[r1][c1 + 1])
+		if (validSwap(10, r1, c1, r2, c2))
 			swap(board2[r1 - 1][c1 - 1], board2[r2 - 1][c2 - 1]);
 		else
 		{
-			cout << "\n\n\n" << setw(70) << "Move lost!\n" << setw(85) << "Only consecuitve swapping is allowed.\n";
+			cout << "\n\n\n" << setw(70) << "Move lost!\n" << setw(85) << "Only adjacent in-bounds candies can be swapped.\n";
 			this_thread::sleep_for(chrono::seconds(2));
 			clearScreen();
 		}
