@@ -49,3 +49,15 @@ MatchResult<N> scanMatches(const char (&grid)[N][N])
         }
     return result;
 }
+
+// Compact each column without ever accessing beyond the last row.
+template <std::size_t N>
+void applyGravity(char (&grid)[N][N])
+{
+    for (std::size_t c = 0; c < N; ++c) {
+        int destination = static_cast<int>(N) - 1;
+        for (int r = destination; r >= 0; --r)
+            if (grid[r][c] != ' ') grid[destination--][c] = grid[r][c];
+        while (destination >= 0) grid[destination--][c] = ' ';
+    }
+}

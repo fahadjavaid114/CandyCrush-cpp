@@ -406,24 +406,8 @@ void EmptyReplacingRandom()
 	this_thread::sleep_for(chrono::seconds(2));
 	clearScreen();
 
-	//candies taking place of empty spaces
-	for (int i = 7; i >= 0; i--)
-	{
-		for (int j = 7; j >= 0; j--)
-		{
-			if (board[i + 1][j] == ' ')
-			{
-				swap(board[i][j], board[i + 1][j]);//horizontal or diagonal
-			}
-		}
-	}
-	for (int k = 1; k <= 8; k++)
-		for (int i = 0; i < 8; i++)
-			for (int j = 0; j < 8; j++)
-			{
-				if (board[i + 1][j] == ' ')
-					swap(board[i][j], board[i + 1][j]);//vertical
-			}
+	// Compact the empty spaces to the top of each column.
+	applyGravity(board);
 	// Display the board with empty spaces on top
 	cout << "\n\n\n";
 	for (int i = 0; i < 8; i++)
@@ -700,18 +684,8 @@ void EmptyReplacingRandom2()
 	this_thread::sleep_for(chrono::seconds(2));
 	clearScreen();
 
-	//candies taking place of empty spaces
-	for (int i = 9; i >= 0; i--)
-		for (int j = 9; j >= 0; j--)
-		{
-			if (board2[i + 1][j] == ' ')
-				swap(board2[i][j], board2[i + 1][j]);//horizontal or diagonal
-		}
-	for (int k = 1; k <= 10; k++)
-		for (int i = 0; i < 10; i++)
-			for (int j = 0; j < 10; j++)
-				if (board2[i + 1][j] == ' ')
-					swap(board2[i][j], board2[i + 1][j]);//vertical
+	// Compact the empty spaces to the top of each column.
+	applyGravity(board2);
 	// Display the board with empty spaces on top
 	cout << "\n\n\n";
 	for (int i = 0; i < 10; i++)
