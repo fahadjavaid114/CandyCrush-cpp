@@ -1,0 +1,15 @@
+# Build outputs
+/build/
+*.exe
+*.o
+*.obj
+*.pdb
+*.out
+*.dSYM/
+# Runtime player records
+topScorers.txt
+# Editor/runtime metadata
+.vs/
+.vscode/
+__pycache__/
+.DS_Store
