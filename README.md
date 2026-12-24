@@ -1,5 +1,7 @@
 # Candy Crush — C++ Console Game
 
+**Live demo:** [https://onlinegdb.com/KUtOecS5_](https://onlinegdb.com/KUtOecS5_)
+
 A match-three puzzle game developed as a Programming Fundamentals course project by Fahad Javaid and M. Saad. It recreates the core candy-swapping experience in a text terminal using colored symbols, two difficulty levels, a countdown, score targets, and a local score history.
 
 > This is an independent educational recreation, not an official Candy Crush product. No original commercial game assets are included.
@@ -21,7 +23,14 @@ A match-three puzzle game developed as a Programming Fundamentals course project
 - Remove all matched candies, compact each column and refill empty positions after a matching move.
 - Instructions, credits and locally saved score records.
 
-## Build and run
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/CandyCrush-cpp.git
+cd CandyCrush-cpp
+```
 
 A C++11-or-later compiler is required. No external C++ libraries are needed.
 
