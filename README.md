@@ -4,6 +4,10 @@ A match-three puzzle game developed as a Programming Fundamentals course project
 
 > This is an independent educational recreation, not an official Candy Crush product. No original commercial game assets are included.
 
+## Play online
+
+[Run Candy Crush on Programiz](https://pz.run/3Z2a0lOqsc1i6). Click **Run**, enter a nickname, choose **1** (Play Game), then select a difficulty. Enter each row and column at its prompt. The shared single-file copy combines the existing C++ source and board header without changing gameplay. Programiz displays text rather than the native ANSI candy colors, and local score-file persistence across runs is not guaranteed.
+
 ## Features
 
 | Mode | Board | Candy types | Moves | Time | Score to win |
