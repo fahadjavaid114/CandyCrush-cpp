@@ -4,6 +4,10 @@ A match-three puzzle game developed as a Programming Fundamentals course project
 
 > This is an independent educational recreation, not an official Candy Crush product. No original commercial game assets are included.
 
+## Play online
+
+[Run Candy Crush on OnlineGDB](https://onlinegdb.com/KUtOecS5_). Click **Run**, maximize the interactive console for the colored board, enter a nickname, choose **1** (Play Game), then select a difficulty. Enter each row and column at its prompt. The share link is configured not to expire; no account is required for visitors. The single-file demo combines the existing C++ source and board header without changing gameplay. Local score-file persistence across online runs is not guaranteed.
+
 ## Features
 
 | Mode | Board | Candy types | Moves | Time | Score to win |
